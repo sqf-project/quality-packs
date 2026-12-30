@@ -1,0 +1,10 @@
+# Local outputs; versioned fixtures and source contracts must remain reviewable.
+dist/
+build/
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.local
+.DS_Store

@@ -1,0 +1,33 @@
+# SQF Quality Packs
+
+Reusable engineering quality rules and verification capabilities for [Software Quality Factory (SQF)](https://github.com/madman/sqf).
+
+**Status: Q01 — repository bootstrap.** Draft documentation only. No published or executable quality pack, activated policy, or product conformity claim is provided yet.
+
+## Purpose
+
+SQF separates the quality criterion from the way evidence is collected and the decision made from that evidence. This repository will develop reusable domain knowledge for that process: versioned rules, discovery and verification capabilities, evidence adapters, optional policy proposals and their tests. The SQF core remains the authority for the common contracts and their semantics.
+
+## Repository layout
+
+| Location | Purpose |
+| --- | --- |
+| [packs/](packs/README.md) | Logical pack compositions and independently versioned rule definitions |
+| [providers/](providers/README.md) | Discovery and verification provider implementations |
+| [adapters/](adapters/README.md) | Evidence format adapters |
+| [tests/](tests/README.md) | Contract, behavioral, negative and integration tests |
+| [docs/architecture.md](docs/architecture.md) | Boundaries, identity, compatibility, release and trust model |
+| [docs/roadmap.md](docs/roadmap.md) | Track Q milestones and acceptance criteria |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Contribution and review requirements |
+
+The first target is a small universal Core Quality Pack, followed by a Go pack and independent verification on [GoShort](https://github.com/madman/goshort). Product-specific requirements remain outside the shared standard library.
+
+Installation does not authorize a policy or execution. A missing provider does not establish conformity. Rules, policies, evidence and assessments have separate roles.
+
+## Getting started
+
+Start with the [architecture](docs/architecture.md) and [Q02 candidate catalog](packs/core/README.md). There is currently no install command, supported package artifact or CI enforcement workflow.
+
+## Licensing
+
+A license has not yet been selected. Public repository visibility does not grant an open-source license. Do not submit third-party code or assets without appropriate rights; external contributions and package distribution should wait for the maintainer's licensing decision.
