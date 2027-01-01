@@ -1,0 +1,89 @@
+{
+  "schema": "sqf-q03-go-mod-extra-vectors/1",
+  "status": "prototype-test-vectors",
+  "vectors": [
+    {
+      "id": "empty-file",
+      "description": "Empty go.mod file",
+      "maxBytes": 65536,
+      "hostCondition": "regular-file-stable",
+      "inputUtf8": "",
+      "stoppedBySqfBeforeInterpreter": false,
+      "expectedModule": null,
+      "historicalModule": null
+    },
+    {
+      "id": "comments-only",
+      "description": "Whitespace and line comments only",
+      "maxBytes": 65536,
+      "hostCondition": "regular-file-stable",
+      "inputUtf8": "  \n// module example.com/commented-out\n\t// another comment\n",
+      "stoppedBySqfBeforeInterpreter": false,
+      "expectedModule": null,
+      "historicalModule": null
+    },
+    {
+      "id": "crlf-line-endings",
+      "description": "Windows CRLF line endings",
+      "maxBytes": 65536,
+      "hostCondition": "regular-file-stable",
+      "inputUtf8": "// header\r\nmodule example.com/crlf-app\r\n\r\ngo 1.24\r\n",
+      "stoppedBySqfBeforeInterpreter": false,
+      "expectedModule": "example.com/crlf-app",
+      "historicalModule": "example.com/crlf-app"
+    },
+    {
+      "id": "quoted-module-path",
+      "description": "Module directive with double quotes",
+      "maxBytes": 65536,
+      "hostCondition": "regular-file-stable",
+      "inputUtf8": "module \"example.com/quoted\"\n\ngo 1.24\n",
+      "stoppedBySqfBeforeInterpreter": false,
+      "expectedModule": "example.com/quoted",
+      "historicalModule": "example.com/quoted"
+    },
+    {
+      "id": "missing-module-directive",
+      "description": "Valid go directive without module directive",
+      "maxBytes": 65536,
+      "hostCondition": "regular-file-stable",
+      "inputUtf8": "go 1.24\n\nrequire example.com/dep v1.0.0\n",
+      "stoppedBySqfBeforeInterpreter": false,
+      "expectedModule": null,
+      "historicalModule": null
+    },
+    {
+      "id": "conflicting-module-directives",
+      "description": "Two distinct module directives in the same file",
+      "maxBytes": 65536,
+      "hostCondition": "regular-file-stable",
+      "inputUtf8": "module example.com/first\nmodule example.com/second\n",
+      "stoppedBySqfBeforeInterpreter": false,
+      "expectedModule": null,
+      "expectedReason": "conflicting_module_directives",
+      "historicalModule": "example.com/first",
+      "divergenceNote": "Historical reader returns first directive silently; prototype refuses ambiguity."
+    },
+    {
+      "id": "duplicate-identical-module-directives",
+      "description": "Repeated identical module directive",
+      "maxBytes": 65536,
+      "hostCondition": "regular-file-stable",
+      "inputUtf8": "module example.com/same\nmodule example.com/same\n",
+      "stoppedBySqfBeforeInterpreter": false,
+      "expectedModule": "example.com/same",
+      "historicalModule": "example.com/same"
+    },
+    {
+      "id": "inline-comment-no-space",
+      "description": "Inline comment immediately after module path without space",
+      "maxBytes": 65536,
+      "hostCondition": "regular-file-stable",
+      "inputUtf8": "module example.com/app//note\n",
+      "stoppedBySqfBeforeInterpreter": false,
+      "expectedModule": "example.com/app",
+      "historicalModule": "example.com/app//note",
+      "divergenceNote": "Prototype strips unquoted // comments; historical reader splits only on whitespace."
+    }
+  ]
+}
