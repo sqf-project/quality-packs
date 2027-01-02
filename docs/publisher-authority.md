@@ -24,7 +24,7 @@ Distinctions that must not be conflated:
 
 ## 2. Exact identity and first candidate scope
 
-No mandate is currently issued. If the SQF Project Owner chooses to issue a first mandate after provenance review (`B-EXT-08 HOLD`), the proposed exact subject is:
+Governance rules in this document do **not** themselves issue any mandate. Separately, on `2027-01-02` the SQF Project Owner issued a first publisher mandate for `sqf.stdlib/go@0.1.0`, documented at [sqf-stdlib-go-0.1.0-publisher-mandate-issuance.md](decisions/sqf-stdlib-go-0.1.0-publisher-mandate-issuance.md) (superseding nothing; prior `NOT ISSUED` draft preserved at [sqf-stdlib-go-0.1.0-publisher-mandate.md](decisions/sqf-stdlib-go-0.1.0-publisher-mandate.md)). Release approval, consumer trust, adoption, activation, and execution remain **NOT GRANTED**, and `B-EXT-08` remains on **HOLD**. The exact subject is:
 
 | Property | Value |
 | --- | --- |
@@ -43,7 +43,7 @@ Scope boundaries for this candidate:
 
 - The SHA-256 above is the **manifest digest** of `packs/go/manifest.canonical.json` only. It must **not** be substituted for an archive digest or a resolver `manifest/1` digest.
 - The historical commits identify the inspected baseline trees; they do **not** constitute a mandate or endorsement.
-- This document issues **no mandate**. Even if issued later for `sqf.stdlib/go@0.1.0`, it would grant **no** wildcard rights, **no** subpath rights, **no** rights for future revisions (such as `0.1.1`), **no** rights over `sqf.builtin`, and **no** rights over third-party packages.
+- This governance document itself issues **no mandate**. The separate mandate issuance record covers `sqf.stdlib/go@0.1.0` only and grants **no** wildcard rights, **no** subpath rights, **no** rights for future revisions (such as `0.1.1`), **no** rights over `sqf.builtin`, and **no** rights over third-party packages.
 
 ## 3. Delegation and separate owner approval
 
@@ -138,8 +138,8 @@ Explicit non-goals of this proposal:
 
 ## 9. Open decisions
 
-A draft decision record for the first candidate (`sqf.stdlib/go@0.1.0`) is prepared at [sqf-stdlib-go-0.1.0-publisher-mandate.md](decisions/sqf-stdlib-go-0.1.0-publisher-mandate.md) with status **PENDING OWNER DECISION / NOT ISSUED**. Merging or reviewing that draft does **not** issue a mandate or authorize publication.
+The SQF Project Owner documented issuance of the first publisher mandate for `sqf.stdlib/go@0.1.0` on `2027-01-02` at [sqf-stdlib-go-0.1.0-publisher-mandate-issuance.md](decisions/sqf-stdlib-go-0.1.0-publisher-mandate-issuance.md). The prior draft proposal at [sqf-stdlib-go-0.1.0-publisher-mandate.md](decisions/sqf-stdlib-go-0.1.0-publisher-mandate.md) remains preserved unchanged with its historical status **NOT ISSUED**. Merging or reviewing governance documents does **not** issue a mandate or authorize publication.
 
-MIT licensing and attribution were recorded in Q04-RC.6. B-EXT-08 remains on HOLD pending an explicit publisher mandate, verification of release provenance and artifact bindings, an independent trust decision, and verification of revocation and recovery. No release or activation is authorized.
+MIT licensing and attribution were recorded in Q04-RC.6. B-EXT-08 remains on HOLD pending independent verification of representative authority, release approval and attestation, an independent trust decision (`R07`), and verification of revocation (`R09`) and recovery (`R10`). No release or activation is authorized.
 
 The copyright holder's statement of origin recorded in Q04-RC.6 is not an independent legal opinion or an attestation of a specific release. The transport channel and authority-verification mechanism for imported revocation status updates remain to be designed and implemented.

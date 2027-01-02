@@ -27,9 +27,10 @@ Status: proposed execution roadmap. Q01 is repository bootstrap. Later stages re
 
 The repository uses the [MIT License](../LICENSE).
 
-## Governance and decision status (Q04-RC.7)
+## Governance and decision status (Q04-RC.12)
 
-- **Proposed governance rules:** [Publisher Authority & Namespace Binding](publisher-authority.md) proposes rules for the `sqf.stdlib` namespace, applying `Q04-RC.2.1` (no mandatory core trust-expiry timer; optional Quality Policy freshness limits; scoped revocation and dependent-use review while preserving history).
-- **Licensing and `B-EXT-08 HOLD`:** MIT licensing and attribution were recorded in Q04-RC.6. B-EXT-08 remains on HOLD pending an explicit publisher mandate, verification of release provenance and artifact bindings, an independent trust decision, and verification of revocation and recovery. No release or activation is authorized.
+- **Governance rules:** [Publisher Authority & Namespace Binding](publisher-authority.md) defines rules for the `sqf.stdlib` namespace, applying `Q04-RC.2.1` (no mandatory core trust-expiry timer; optional Quality Policy freshness limits; scoped revocation and dependent-use review while preserving history). These rules do not themselves issue a mandate.
+- **Issued mandate record:** On `2027-01-02` the SQF Project Owner documented issuance of the publisher mandate for `sqf.stdlib/go@0.1.0` at [sqf-stdlib-go-0.1.0-publisher-mandate-issuance.md](decisions/sqf-stdlib-go-0.1.0-publisher-mandate-issuance.md) (release approval **NOT GRANTED**; prior draft preserved unchanged as `NOT ISSUED`).
+- **Licensing and `B-EXT-08 HOLD`:** MIT licensing and attribution were recorded in Q04-RC.6 (`R04` closed). B-EXT-08 remains on HOLD pending independent verification of representative authority, release approval and attestation, an independent trust decision (`R07`), verification of revocation (`R09`) and recovery (`R10`), and separate owner authorization (`R11`). No release or activation is authorized.
 
-Open maintainer decisions include actual public schema/SDK availability for Rule Source and Verification, canonical namespace authority binding, revocation delivery and verification, release channel, and signing policy. No invented compatibility claim is permitted.
+Open maintainer decisions include actual public schema/SDK availability for Rule Source and Verification, independent verification of representative authority, revocation delivery and verification, production recovery verification, release approval and attestation, signing policy, and separate owner authorization (`R11`). No invented compatibility claim is permitted.
