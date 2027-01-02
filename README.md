@@ -2,7 +2,7 @@
 
 Reusable engineering quality rules and verification capabilities for [Software Quality Factory (SQF)](https://github.com/madman/sqf).
 
-**Status: Q01 — repository bootstrap.** Draft documentation only. No published or executable quality pack, activated policy, or product conformity claim is provided yet.
+**Status: Q03.1 Go discovery marker pilot.** No published or executable quality pack, activated policy, or product conformity claim is provided yet.
 
 ## Purpose
 
@@ -30,4 +30,4 @@ Start with the [architecture](docs/architecture.md) and [Q02 candidate catalog](
 
 ## Licensing
 
-A license has not yet been selected. Public repository visibility does not grant an open-source license. Do not submit third-party code or assets without appropriate rights; external contributions and package distribution should wait for the maintainer's licensing decision.
+SQF project materials in this repository are licensed under the [MIT License](LICENSE). When distributing `packs/go` separately, include its [MIT notice](LICENSES/sqf.stdlib-go-0.1.0.txt). External tools and dependencies retain their own licenses. Publishing a package or activating a policy requires separate approval.
