@@ -25,4 +25,12 @@ Status: proposed execution roadmap. Q01 is repository bootstrap. Later stages re
 6. Record test environment, tool versions, exact revisions and limitations. A fixture replay verifies only the represented workflow, not the product.
 7. Review before Q03; do not authorize adoption or release as a side effect.
 
-The repository uses the [MIT License](../LICENSE). Open maintainer decisions include actual public schema/SDK availability for Rule Source and Verification, canonical namespace authority binding, release channel and signing policy. No invented compatibility claim is permitted.
+The repository uses the [MIT License](../LICENSE).
+
+## Governance and decision status (Q04-RC.7)
+
+- **Proposed governance rules:** [Publisher Authority & Namespace Binding](publisher-authority.md) proposes rules for the `sqf.stdlib` namespace, applying `Q04-RC.2.1` (no mandatory core trust-expiry timer; optional Quality Policy freshness limits; scoped revocation preserving historical replay).
+- **Unissued mandate:** No publisher mandate has been issued for `sqf.stdlib/go@0.1.0` or any other package.
+- **Unfinished provenance review (`B-EXT-08 HOLD`):** License confirmation, rights provenance for the seven files in `packs/go`, and copyright holder attribution remain open.
+
+Open maintainer decisions include actual public schema/SDK availability for Rule Source and Verification, canonical namespace authority binding, revocation delivery and verification, release channel, and signing policy. No invented compatibility claim is permitted.

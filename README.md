@@ -17,6 +17,7 @@ SQF separates the quality criterion from the way evidence is collected and the d
 | [adapters/](adapters/README.md) | Evidence format adapters |
 | [tests/](tests/README.md) | Contract, behavioral, negative and integration tests |
 | [docs/architecture.md](docs/architecture.md) | Boundaries, identity, compatibility, release and trust model |
+| [docs/publisher-authority.md](docs/publisher-authority.md) | Proposed `sqf.stdlib` namespace governance rules and candidate scope |
 | [docs/roadmap.md](docs/roadmap.md) | Track Q milestones and acceptance criteria |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Contribution and review requirements |
 

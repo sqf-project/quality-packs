@@ -48,7 +48,7 @@ Logical initial pack families: core, go, architecture, openapi, backend. Securit
 
 ## 4. Identity and releases
 
-Use stable canonical namespace paths; the initial candidate pack namespace is sqf-project/<pack>. Confirm authority binding and exact naming against the upstream contract before publishing. A GitHub URL alone is not proof of namespace authority.
+Use stable canonical namespace paths. The earlier bootstrap placeholder `sqf-project/<pack>` is a **historical proposal only** and is **not** an alias for the actual standard-library identity `sqf.stdlib/go@0.1.0` (capability `sqf.stdlib/go/go-mod@0.1.0`, marker `sqf.stdlib/go-mod`). Third-party publishers keep decentralized domain-rooted canonical paths (for example, `example.org/<pack>`) under the same rules, with no general requirement to hold a GitHub account or register with SQF. Confirm authority binding and exact naming against the upstream contract before publishing. A GitHub URL alone is not proof of namespace authority. See [publisher-authority.md](publisher-authority.md) for the proposed namespace governance rules.
 
 Rule identities, rule revisions, provider revisions and pack revisions evolve independently. A change to the normative intent may require a new rule identity; a change to the tool is not by itself a new rule. Published revisions are immutable; withdrawn and deprecated revisions remain traceable. Pin exact revisions, toolchain versions, artifact digests and transitive dependencies at resolution. Do not silently resolve to latest. Distinguish runtime, semantic contract and normative compatibility.
 
