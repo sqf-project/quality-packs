@@ -138,6 +138,8 @@ Explicit non-goals of this proposal:
 
 ## 9. Open decisions
 
+A draft decision record for the first candidate (`sqf.stdlib/go@0.1.0`) is prepared at [sqf-stdlib-go-0.1.0-publisher-mandate.md](decisions/sqf-stdlib-go-0.1.0-publisher-mandate.md) with status **PENDING OWNER DECISION / NOT ISSUED**. Merging or reviewing that draft does **not** issue a mandate or authorize publication.
+
 MIT licensing and attribution were recorded in Q04-RC.6. B-EXT-08 remains on HOLD pending an explicit publisher mandate, verification of release provenance and artifact bindings, an independent trust decision, and verification of revocation and recovery. No release or activation is authorized.
 
 The copyright holder's statement of origin recorded in Q04-RC.6 is not an independent legal opinion or an attestation of a specific release. The transport channel and authority-verification mechanism for imported revocation status updates remain to be designed and implemented.
