@@ -1,6 +1,6 @@
 # Contributing to SQF Quality Packs
 
-The repository is in bootstrap. External code contributions and distributable releases are deferred until a license is selected.
+The project uses the [MIT License](LICENSE). External code contributions remain deferred pending a separate maintainer decision. Do not submit third-party materials without appropriate rights. Package releases require explicit approval.
 
 ## Propose a rule
 

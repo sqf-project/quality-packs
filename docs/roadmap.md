@@ -25,4 +25,4 @@ Status: proposed execution roadmap. Q01 is repository bootstrap. Later stages re
 6. Record test environment, tool versions, exact revisions and limitations. A fixture replay verifies only the represented workflow, not the product.
 7. Review before Q03; do not authorize adoption or release as a side effect.
 
-Open maintainer decisions: repository license, actual public schema/SDK availability for Rule Source and Verification, canonical namespace authority binding, release channel and signing policy. No invented compatibility claim is permitted.
+The repository uses the [MIT License](../LICENSE). Open maintainer decisions include actual public schema/SDK availability for Rule Source and Verification, canonical namespace authority binding, release channel and signing policy. No invented compatibility claim is permitted.
