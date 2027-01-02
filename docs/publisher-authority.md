@@ -47,7 +47,9 @@ Scope boundaries for this candidate:
 
 ## 3. Delegation and separate owner approval
 
-Any future publisher mandate must be recorded and approved by the SQF Project Owner **separately from the package itself**. A self-asserted manifest cannot grant its own authority. An approval record (conceptually; no new schema is defined here) must capture:
+Any future publisher mandate **for the `sqf.stdlib` namespace governed by SQF** must be recorded and approved by the SQF Project Owner **separately from the package itself**. A self-asserted manifest cannot grant its own authority. The SQF Project Owner is **not** a global registration authority: for an independent third-party namespace, authority is determined by that namespace's legitimate controller, and each consumer independently verifies source, scope, and trust. The owner of an external namespace cannot delegate rights into `sqf.stdlib`.
+
+An approval record (conceptually; no new schema is defined here) must capture:
 
 1. **Delegator and delegate** — who grants authority and which publisher identity receives it.
 2. **Exact scope** — exact canonical package `path` and `revision` (no wildcards or prefix matching).
@@ -59,7 +61,7 @@ Any future publisher mandate must be recorded and approved by the SQF Project Ow
 8. **Replacement / supersession** — explicit link to any superseded or successor record.
 9. **Revocation** — how revocation is expressed and scoped.
 
-**No implicit onward re-delegation.** A delegated publisher must not delegate authority onward to another party, path, or sub-namespace unless the SQF Project Owner explicitly grants that delegation right.
+**No implicit onward re-delegation (for `sqf.stdlib`).** Within the `sqf.stdlib` namespace governed by SQF, a delegated publisher must not delegate authority onward to another party, path, or sub-namespace unless the SQF Project Owner explicitly grants that delegation right.
 
 > **Hypothetical illustration only (not an issued grant):** If the owner separately approved a mandate naming delegator = SQF Project Owner, delegate = `sqf-project`, exact scope = `sqf.stdlib/go@0.1.0`, approved manifest digest = `sha256:9cacb0e277763aa883b72aea25c5050d3fa763da3eeca579da345f970496577c`, and exact approved file bytes, only that exact package revision and contents would be in scope. Requesting `sqf.stdlib/go@0.1.1`, `sqf.stdlib/core`, or `sqf.stdlib/go-extra` would remain out of scope.
 
@@ -84,7 +86,7 @@ Applying the agreed architectural decision `Q04-RC.2.1`:
 - **No implicit trust.** Installation, presence in the standard library, or a successful lock does not grant trust. If explicit trust is missing or local revocation history is lost, new use stops until verified state is restored.
 - **Quality Policy freshness limits.** A Quality Policy may independently impose a maximum age for a trust decision and/or a maximum age for status confirmation (for example, 30 days and 24 hours in a strict profile). At the exact boundary the limit is already unmet. A fresh status confirmation does **not** renew an expired grant. Failing a required confirmation stops new use but does **not** by itself assert revocation.
 - **Offline limitation.** An offline client may continue using a previously trusted immutable revision until it imports a verified status update or receives one with an SQF update. No default maximum revocation-detection latency is guaranteed.
-- **Confirmed revocation.** Once revocation is confirmed and covers continued use of a revision, persist the revocation across runs, stop new use within the revoked scope, preserve independent historical replay (read-only verification of prior locks without renewing authorization; EXT-I17), and identify dependent work and decisions for review (EXT-D138–140). Do **not** assume automatic retroactive invalidation of all historical results.
+- **Confirmed revocation.** Once revocation is confirmed and covers continued use of a revision, persist the revocation across runs, stop new use within the revoked scope, and identify dependent work and decisions for review (EXT-D138–140, EXT-I17). Do **not** assume automatic retroactive invalidation of all historical results. Under **EXT-I17**, dependent uses must be evaluated after Provider replacement, revocation, or method change while preserving history. Separately, as a **resolver implementation behavior** in `madman/sqf` at `a2f168bd6df2ce0e13e766c9c80c1d897f0de204085596d0cc3b6d8d15960d63` (`src/ext/lock.ts`, `replayLocalLock`), offline replay returns `historicalOnly: true`: historical replay verifies prior closure only and does **not** verify current authorization validity.
 - **Separate revocation scopes.** Publisher-mandate revocation, specific-revision revocation, and local consumer-grant revocation have separate scopes and must be tracked independently.
 
 Executable and remote providers require separate risk and rights evaluation; this document grants no execution, activation, or policy rights.
@@ -113,10 +115,10 @@ Inspected read-only against `madman/sqf` at `a2f168bd6df2ce0e13e766c9c80c1d897f0
 | Conflicting bytes for same `path`, `revision`, and `platform` | `STOP_INTEGRITY` | Collision stops resolution (§4, EXT-D22). |
 | Distinct explicitly bound platform variants | `NO_CONFLICT_BY_ITSELF` | Platform variants are distinct bindings (§4, EXT-D201). |
 | Revoked grant covering continued use while old local copy remains | `STOP_NEW_USE_REVIEW_DEPENDENTS` | Stops new use and flags dependents for review (§5, EXT-D139). |
-| Historical lock replay after revocation | `HISTORY_ONLY` | Verifies historical closure without renewing authority (§5, EXT-I17). |
+| Historical lock replay after revocation | `HISTORY_ONLY` | Resolver `replayLocalLock` (`src/ext/lock.ts`, `historicalOnly: true`) verifies prior closure only; does not verify current authorization (§5). |
 | Offline with valid explicit local decision and no freshness limit | `NO_TIME_BASED_DENIAL` | Core imposes no expiry timer (§5, `Q04-RC.2.1`). |
 | Offline with mandatory Quality Policy freshness limit unmet | `STOP_NEW_USE` | Policy freshness stops new use without asserting revocation (§5, `Q04-RC.2.1`). |
-| Third party using its own canonical path with independent authorization | `ELIGIBLE_UNDER_SAME_RULES` | Same rules apply without GitHub/SQF registration (§1, EXT-D16). |
+| Third party using its own path `example.org/pack` with valid independent mandate | `ELIGIBLE_UNDER_SAME_RULES` | SQF Project Owner approval is not required for `example.org/pack`; does not grant automatic trust (consumer still verifies source, scope, and trust; §1, §3, EXT-D16). |
 
 ## 8. Referenced principles and non-goals
 
@@ -124,9 +126,9 @@ Principles reflected in this proposal:
 
 - **EXT-D16–22:** Equal decentralized namespace rules; source locator re-checking; mirror identity without new rights; distinct canonical paths for forks; integrity stop on collisions.
 - **EXT-D121–123:** Separation of publication, trust, adoption, and execution authority; no implicit rights from metadata or installation.
-- **EXT-D138–140:** Scoped revocation, stopping new use on confirmed revocation, and reviewing dependent work without silent retroactive rewriting.
+- **EXT-D138–140:** Scoped revocation, stopping new use on confirmed revocation, and analyzing/reviewing dependent results (EXT-D139) without silent retroactive rewriting.
 - **EXT-D201:** Explicit handling of platform variants and prohibition on automatic inheritance across publisher or namespace transfers.
-- **EXT-I17:** Preservation of historical lock replay as read-only verification after revocation.
+- **EXT-I17:** Requirement to evaluate dependent uses after Provider replacement, revocation, or method change while preserving history. (EXT-I17 does **not** define a replay API or `historicalOnly`; the `historicalOnly: true` flag is a resolver behavior in `madman/sqf` at `a2f168bd6df2ce0e13e766c9c80c1d897f0de204085596d0cc3b6d8d15960d63`, `src/ext/lock.ts`, `replayLocalLock`.)
 
 Explicit non-goals of this proposal:
 
@@ -136,6 +138,6 @@ Explicit non-goals of this proposal:
 
 ## 9. Open decisions
 
-- **`B-EXT-08 HOLD`:** License confirmation, provenance rights for the seven files in `packs/go`, and copyright holder attribution remain open.
-- **Mandate issuance:** No mandate for `sqf.stdlib/go@0.1.0` has been issued.
-- **Revocation delivery and verification:** The transport channel and authority-verification mechanism for imported status updates remain to be designed and implemented.
+MIT licensing and attribution were recorded in Q04-RC.6. B-EXT-08 remains on HOLD pending an explicit publisher mandate, verification of release provenance and artifact bindings, an independent trust decision, and verification of revocation and recovery. No release or activation is authorized.
+
+The copyright holder's statement of origin recorded in Q04-RC.6 is not an independent legal opinion or an attestation of a specific release. The transport channel and authority-verification mechanism for imported revocation status updates remain to be designed and implemented.
